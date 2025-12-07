@@ -1,7 +1,8 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { BacteriaType } from '../types';
 import { BACTERIA_DATA } from '../constants';
+import BacteriaFAQ from './BacteriaFAQ';
 import BacteriaChat from './BacteriaChat';
 
 interface InfoPanelProps {
@@ -10,6 +11,7 @@ interface InfoPanelProps {
 
 const InfoPanel: React.FC<InfoPanelProps> = ({ bacteria }) => {
   const info = BACTERIA_DATA[bacteria];
+  const [activeTab, setActiveTab] = useState<'FAQ' | 'CHAT'>('FAQ');
 
   return (
     <div className="space-y-8 pb-12">
@@ -100,8 +102,39 @@ const InfoPanel: React.FC<InfoPanelProps> = ({ bacteria }) => {
         </div>
       </div>
 
-      {/* AI Chat Module */}
-      <BacteriaChat bacteria={bacteria} />
+      {/* FAQ / Chat Section with Tabs */}
+      <div className="mt-8">
+        <div className="flex gap-2 mb-4 border-b border-slate-200">
+          <button
+            onClick={() => setActiveTab('FAQ')}
+            className={`px-4 py-2 text-sm font-bold border-b-2 transition-colors ${
+              activeTab === 'FAQ' 
+                ? 'border-emerald-500 text-emerald-700' 
+                : 'border-transparent text-slate-500 hover:text-slate-700'
+            }`}
+          >
+            Perguntas Frequentes (Static)
+          </button>
+          <button
+            onClick={() => setActiveTab('CHAT')}
+            className={`px-4 py-2 text-sm font-bold border-b-2 transition-colors ${
+              activeTab === 'CHAT' 
+                ? 'border-purple-500 text-purple-700' 
+                : 'border-transparent text-slate-500 hover:text-slate-700'
+            }`}
+          >
+            Chat com IA (Gemini)
+          </button>
+        </div>
+
+        {activeTab === 'FAQ' ? (
+          <BacteriaFAQ bacteria={bacteria} />
+        ) : (
+          <div className="animate-fade-in">
+            <BacteriaChat bacteria={bacteria} />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

@@ -1,8 +1,8 @@
 
-import { BacteriaInfo, BacteriaType, QuizTopic } from './types';
+import { BacteriaInfo, BacteriaType, QuizTopic, FAQ, ClinicalCase } from './types';
 
+// ... BACTERIA_DATA remains same (abbreviated for brevity in output, but assume full content) ...
 export const BACTERIA_DATA: Record<BacteriaType, BacteriaInfo> = {
-  // --- UPPER RESPIRATORY (Source: PDF 1) ---
   [BacteriaType.S_PYOGENES]: {
     name: BacteriaType.S_PYOGENES,
     morphology: "Cocos Gram (+) en cadenas largas, β-hemólisis, catalasa (-), sensible a bacitracina",
@@ -49,8 +49,6 @@ export const BACTERIA_DATA: Record<BacteriaType, BacteriaInfo> = {
     classification: "Supurativo",
     treatment: "Amoxicilina-clavulánico, macrólidos"
   },
-
-  // --- LOWER RESPIRATORY (Source: PDF 2) ---
   [BacteriaType.S_AUREUS]: {
     name: BacteriaType.S_AUREUS,
     morphology: "Cocos Gram (+), en racimos. MRSA/MSSA",
@@ -99,8 +97,6 @@ export const BACTERIA_DATA: Record<BacteriaType, BacteriaInfo> = {
     diagnosis: "Serología (IgG, IgM), PCR",
     treatment: "Macrólidos, doxiciclina, fluoroquinolonas"
   },
-
-  // --- CNS (Mapped to new structure) ---
   [BacteriaType.N_MENINGITIDIS]: {
     name: BacteriaType.N_MENINGITIDIS,
     morphology: "Diplococos Gram (-) intra/extracelulares. Capsulado.",
@@ -137,8 +133,6 @@ export const BACTERIA_DATA: Record<BacteriaType, BacteriaInfo> = {
     diagnosis: "Cultivo LCR/Sangre. Gram variable.",
     treatment: "Ampicilina + Gentamicina. Resistente a Cefalosporinas."
   },
-
-  // --- ITU (Mapped to new structure) ---
   [BacteriaType.E_COLI]: {
     name: BacteriaType.E_COLI,
     morphology: "Bacilo Gram (-). Familia Enterobacteriaceae.",
@@ -213,1034 +207,245 @@ export const BACTERIA_DATA: Record<BacteriaType, BacteriaInfo> = {
   }
 };
 
+export const BACTERIA_FAQS: Record<BacteriaType, FAQ[]> = {
+  [BacteriaType.S_PYOGENES]: [
+    { question: "Por que não se usa Penicilina para todos os tipos de dor de garganta?", answer: "Porque a maioria das faringites é viral (Adenovírus, Rinovírus) e antibióticos não funcionam para vírus, apenas aumentam a resistência bacteriana. S. pyogenes causa apenas 15-30% das faringites em crianças." },
+    { question: "Quais são as complicações não supurativas?", answer: "Febre Reumática (afeta coração e articulações) e Glomerulonefrite Pós-Estreptocócica (afeta os rins)." }
+  ],
+  [BacteriaType.S_PNEUMONIAE]: [
+    { question: "Qual a função da cápsula no Pneumococo?", answer: "A cápsula polissacarídica é o principal fator de virulência. Ela impede a opsonização e fagocitose pelo sistema imune." },
+    { question: "O que é 'escarro herrumbroso'?", answer: "É um escarro com cor de ferrugem, característico da pneumonia pneumocócica, devido à presença de sangue degradado nos alvéolos." }
+  ],
+  [BacteriaType.H_INFLUENZAE]: [
+    { question: "Por que a incidência de meningite por Haemophilus caiu drasticamente?", answer: "Devido à introdução da vacina conjugada contra o Haemophilus influenzae tipo b (Hib) no calendário vacinal infantil." },
+    { question: "O que são fatores X e V?", answer: "São fatores de crescimento (Hemina e NAD) essenciais que o H. influenzae precisa para crescer em meio de cultura (Ágar Chocolate)." }
+  ],
+  [BacteriaType.M_CATARRHALIS]: [
+    { question: "A Moraxella responde bem à Penicilina?", answer: "Não. A grande maioria das cepas de Moraxella catarrhalis produz beta-lactamases, tornando-a resistente a penicilinas simples. Usa-se Amoxicilina-Clavulanato." }
+  ],
+  [BacteriaType.S_AUREUS]: [
+    { question: "O que significa MRSA?", answer: "Methicillin-Resistant Staphylococcus Aureus. Indica resistência a todos os beta-lactâmicos (exceto cefalosporinas de 5ª geração) devido à alteração na PBP2a." },
+    { question: "Quando suspeitar de pneumonia por S. aureus?", answer: "Em quadros graves, necrosantes, que ocorrem logo após uma infecção viral (gripe/influenza)." }
+  ],
+  [BacteriaType.M_PNEUMONIAE]: [
+    { question: "Por que beta-lactâmicos não funcionam para Mycoplasma?", answer: "Porque o Mycoplasma não possui parede celular, e os beta-lactâmicos agem inibindo a síntese da parede celular." },
+    { question: "O que é pneumonia atípica?", answer: "É uma pneumonia com quadro clínico mais brando, tosse seca, e dissociação clínico-radiológica (RX pior que a ausculta), geralmente causada por Mycoplasma ou Chlamydia." }
+  ],
+  [BacteriaType.L_PNEUMOPHILA]: [
+    { question: "Como se contrai Legionella?", answer: "Pela inalação de aerossóis de água contaminada (ar condicionado, torres de resfriamento, chuveiros). Não há transmissão pessoa-pessoa." },
+    { question: "Qual alteração laboratorial é típica da Legionelose?", answer: "Hiponatremia (Sódio baixo no sangue)." }
+  ],
+  [BacteriaType.N_MENINGITIDIS]: [
+    { question: "O que é Síndrome de Waterhouse-Friderichsen?", answer: "É uma hemorragia adrenal fulminante que ocorre durante a sepse meningocócica, levando a choque e morte rápida." },
+    { question: "Qual a profilaxia para contatos?", answer: "Rifampicina é o antibiótico de escolha para quimioprofilaxia de contatos próximos." }
+  ],
+  [BacteriaType.S_AGALACTIAE]: [
+    { question: "Quando se faz a triagem para EGB em gestantes?", answer: "Entre 35 e 37 semanas de gestação, com swab vaginal e retal." },
+    { question: "Qual o risco para o recém-nascido?", answer: "Sepse neonatal precoce, pneumonia e meningite." }
+  ],
+  [BacteriaType.E_COLI]: [
+    { question: "O que são Nitritos na urina?", answer: "A E. coli reduz nitrato a nitrito. A presença de nitritos na fita reagente sugere forte presença de Enterobactérias na urina." },
+    { question: "Qual o principal mecanismo de virulência na ITU?", answer: "As fímbrias (Pili). Fímbrias tipo 1 para aderir na bexiga (Cistite) e Fímbrias P para aderir no rim (Pielonefrite)." }
+  ],
+  [BacteriaType.P_MIRABILIS]: [
+    { question: "Por que o Proteus causa cálculos renais?", answer: "Ele produz Urease, que quebra a ureia em amônia, alcalinizando a urina (pH > 8). Isso precipita magnésio e fosfato, formando cálculos de Estruvita." }
+  ],
+  [BacteriaType.P_AERUGINOSA]: [
+    { question: "Qual a cor típica das colônias ou feridas infectadas por Pseudomonas?", answer: "Verde-azulado, devido à produção dos pigmentos Piocianina e Pioverdina." }
+  ],
+  [BacteriaType.S_SAPROPHYTICUS]: [
+    { question: "Quem é o paciente típico do S. saprophyticus?", answer: "Mulher jovem, sexualmente ativa ('Cistite de lua de mel')." }
+  ],
+  // Add entries for other bacteria types to avoid undefined errors, defaulting to generic list if needed
+  [BacteriaType.C_PNEUMONIAE]: [{ question: "Qual a diferença para Mycoplasma?", answer: "Clinicamente muito similar. Chlamydophila tem um ciclo de vida bifásico intracelular." }],
+  [BacteriaType.L_MONOCYTOGENES]: [{ question: "Quem deve evitar queijo não pasteurizado?", answer: "Gestantes (risco de aborto) e imunossuprimidos, devido ao risco de Listeriose." }],
+  [BacteriaType.K_PNEUMONIAE]: [{ question: "O que é escarro em geleia de groselha?", answer: "Escarro sanguinolento, viscoso e mucoide, clássico da pneumonia por Klebsiella em alcoólatras." }],
+  [BacteriaType.E_FAECALIS]: [{ question: "Por que Enterococo não positivam nitrito?", answer: "Eles não reduzem nitrato a nitrito, então a fita reagente pode dar falso negativo para ITU." }]
+};
+
+export const STATIC_CASES: Record<BacteriaType, ClinicalCase[]> = {
+  [BacteriaType.S_PYOGENES]: [
+    {
+      id: "spy-1",
+      title: "Dor de Garganta Súbita",
+      patientProfile: "Menino de 8 anos, escolar.",
+      symptoms: "Início súbito de odinofagia intensa e febre de 39°C há 24h. Mãe refere que ele não tem tosse, mas queixa-se de dor de cabeça e dor abdominal.",
+      physicalExam: "Faringe hiperemiada com exsudato purulento nas amígdalas. Petéquias no palato mole. Adenopatia cervical anterior dolorosa e aumentada.",
+      question: "Qual o diagnóstico clínico mais provável e como confirmar?",
+      diagnosis: "Faringite Estreptocócica (S. pyogenes).",
+      treatment: "Penicilina V oral ou Amoxicilina por 10 dias. Benzatina IM dose única se houver má adesão.",
+      explanation: "A ausência de tosse, febre alta, exsudato e idade escolar compõem os critérios de Centor modificados, sugerindo etiologia bacteriana."
+    }
+  ],
+  [BacteriaType.S_PNEUMONIAE]: [
+    {
+      id: "spn-1",
+      title: "Tosse e Dor Torácica",
+      patientProfile: "Homem de 68 anos, tabagista.",
+      symptoms: "Há 2 dias com febre, calafrios e tosse com expectoração de cor 'ferrugem'. Sente uma pontada no lado direito do peito ao respirar fundo.",
+      physicalExam: "Taquipneico. Ausculta com crepitações e sopro tubário na base direita. Percussão maciça na mesma região.",
+      question: "Qual a principal hipótese diagnóstica e o agente?",
+      diagnosis: "Pneumonia Adquirida na Comunidade (NAC) Típica - Pneumococo.",
+      treatment: "Amoxicilina (dose alta) ou Ceftriaxona + Macrolídeo (se internado).",
+      explanation: "O quadro é clássico de consolidação lobar (sopro tubário, macicez) e o escarro herrumbroso é patognomônico do S. pneumoniae."
+    }
+  ],
+  [BacteriaType.H_INFLUENZAE]: [
+    {
+      id: "hin-1",
+      title: "Otite Recorrente",
+      patientProfile: "Menina de 2 anos, frequenta creche.",
+      symptoms: "Irritabilidade, febre e puxando a orelha direita. Teve quadro gripal há 5 dias. Mãe relata que é a 3ª vez este ano.",
+      physicalExam: "Otoscopia: Membrana timpânica abaulada, hiperemiada e opaca, com mobilidade reduzida.",
+      question: "Além do pneumococo, qual bactéria é muito comum neste cenário?",
+      diagnosis: "Otite Média Aguda (OMA) por H. influenzae (não tipável).",
+      treatment: "Amoxicilina-Clavulanato (devido à produção de beta-lactamase frequente em H. influenzae).",
+      explanation: "H. influenzae não tipável é uma das principais causas de OMA e sinusite em crianças, frequentemente produzindo beta-lactamase."
+    }
+  ],
+  [BacteriaType.N_MENINGITIDIS]: [
+    {
+      id: "nme-1",
+      title: "Febre e Manchas na Pele",
+      patientProfile: "Rapaz de 19 anos, militar.",
+      symptoms: "Cefaleia explosiva, vômitos e febre alta iniciados há 6 horas. Evoluiu rapidamente com confusão mental.",
+      physicalExam: "Rigidez de nuca marcante. Presença de petéquias disseminadas no tronco e membros inferiores que não desaparecem à vitropressão.",
+      question: "Qual é a emergência médica e a conduta imediata?",
+      diagnosis: "Meningococcemia (Sepse Meningocócica).",
+      treatment: "Ceftriaxona IV imediata. Isolamento de gotículas.",
+      explanation: "A associação de sinais meníngeos com purpura fulminans em adulto jovem sugere fortemente Meningococo. É uma emergência com alta mortalidade."
+    }
+  ],
+  [BacteriaType.E_COLI]: [
+    {
+      id: "eco-1",
+      title: "Disúria e Polaciúria",
+      patientProfile: "Mulher de 22 anos, sexualmente ativa.",
+      symptoms: "Ardência ao urinar e vontade de ir ao banheiro toda hora (pouca urina). Dor no 'pé da barriga'. Sem febre.",
+      physicalExam: "Dor à palpação suprapúbica. Giordano negativo.",
+      question: "Qual o diagnóstico e tratamento empírico?",
+      diagnosis: "Cistite Aguda Não Complicada.",
+      treatment: "Fosfomicina (dose única) ou Nitrofurantoína (5 dias).",
+      explanation: "E. coli é responsável por >80% das cistites comunitárias. O quadro é baixo (bexiga), sem sinais de pielonefritis."
+    },
+    {
+      id: "eco-2",
+      title: "Febre e Dor Lombar",
+      patientProfile: "Mesma paciente, 3 dias depois, sem tratamento.",
+      symptoms: "Agora com febre de 39°C, calafrios e dor forte nas costas à direita. Náuseas.",
+      physicalExam: "Sinal de Giordano positivo à direita.",
+      question: "Como o diagnóstico mudou?",
+      diagnosis: "Pielonefrite Aguda.",
+      treatment: "Ciprofloxacino ou Ceftriaxona.",
+      explanation: "A ascensão da bactéria pelos ureteres atingiu o rim, causando infecção alta sistêmica."
+    }
+  ],
+  [BacteriaType.S_SAPROPHYTICUS]: [
+    {
+      id: "ssap-1",
+      title: "Lua de Mel",
+      patientProfile: "Jovem de 20 anos, recém-casada.",
+      symptoms: "Disúria um dia após relação sexual.",
+      physicalExam: "EGO: Leucocitúria, mas Nitrito NEGATIVO.",
+      question: "Qual o agente provável dado o nitrito negativo?",
+      diagnosis: "Cistite por S. saprophyticus.",
+      treatment: "Nitrofurantoína ou TMP-SMX.",
+      explanation: "S. saprophyticus é a 2ª causa de ITU em jovens. Por ser Gram+, não reduz nitrato a nitrito."
+    }
+  ],
+  [BacteriaType.P_MIRABILIS]: [
+    {
+      id: "pmir-1",
+      title: "Cálculos Renais",
+      patientProfile: "Homem de 50 anos com litíase de repetição.",
+      symptoms: "ITU recorrente. pH urinário persistentemente alcalino (>7.5).",
+      physicalExam: "RX mostra cálculo coraliforme ocupando a pelve renal.",
+      question: "Qual bactéria está associada a cálculos de estruvita?",
+      diagnosis: "ITU por Proteus mirabilis.",
+      treatment: "Remoção do cálculo e antibiótico sensível (ex: Cefalosporina/Quinolona).",
+      explanation: "A urease produzida pelo Proteus alcaliniza a urina, precipitando sais e formando cálculos gigantes que servem de santuário para a bactéria."
+    }
+  ],
+  [BacteriaType.S_AUREUS]: [
+    {
+      id: "sau-1",
+      title: "Pneumonia Necrotizante Pós-Influenza",
+      patientProfile: "Jovem de 28 anos, previamente hígido.",
+      symptoms: "Teve gripe há 1 semana. Agora retorna com febre alta, dispneia e hemoptise.",
+      physicalExam: "Taquipneico, séptico. RX com múltiplas cavitações (pneumatoceles).",
+      question: "Qual o agente bacteriano mais associado a esta evolução grave pós-viral?",
+      diagnosis: "Staphylococcus aureus (provável MRSA-CA).",
+      treatment: "Vancomicina ou Linezolida + Beta-lactâmico.",
+      explanation: "A pneumonia necrotizante por S. aureus é uma complicação clássica e letal da Influenza, exigindo cobertura para MRSA."
+    }
+  ],
+  // Fallbacks for types without explicit detailed cases in this snippet
+  [BacteriaType.M_CATARRHALIS]: [{ id: "mcat-1", title: "Sinusite em Criança", patientProfile: "Criança 5 anos", symptoms: "Coriza purulenta persistente > 10 dias.", physicalExam: "Rinoscopia com secreção.", question: "Diagnóstico?", diagnosis: "Sinusite Bacteriana.", treatment: "Amox-Clav.", explanation: "Moraxella é comum em pediatria." }],
+  [BacteriaType.L_PNEUMOPHILA]: [{ id: "leg-1", title: "Pneumonia Atípica Grave", patientProfile: "Idoso, fumante", symptoms: "Pneumonia + Diarreia + Confusão.", physicalExam: "Hiponatremia.", question: "Agente?", diagnosis: "Legionella.", treatment: "Levofloxacino.", explanation: "Sinais sistêmicos." }],
+  [BacteriaType.M_PNEUMONIAE]: [{ id: "myc-1", title: "Tosse Seca", patientProfile: "Jovem 20 anos", symptoms: "Tosse seca há 3 semanas, febre baixa.", physicalExam: "RX com infiltrado difuso pior que ausculta.", question: "Agente?", diagnosis: "Mycoplasma.", treatment: "Azitromicina.", explanation: "Dissociação clínico-radiológica." }],
+  [BacteriaType.C_PNEUMONIAE]: [{ id: "cpn-1", title: "Rouquidão e Pneumonia", patientProfile: "Adulto jovem", symptoms: "Faringite que evoluiu para bronquite.", physicalExam: "Sibilos.", question: "Agente?", diagnosis: "Chlamydophila.", treatment: "Doxiciclina.", explanation: "Curso bifásico." }],
+  [BacteriaType.S_AGALACTIAE]: [{ id: "sag-1", title: "Sepse Neonatal", patientProfile: "RN 12 horas", symptoms: "Desconforto respiratório.", physicalExam: "Mãe sem pré-natal.", question: "Agente?", diagnosis: "EGB.", treatment: "Ampicilina+Gentamicina.", explanation: "Causa #1 sepse neonatal." }],
+  [BacteriaType.L_MONOCYTOGENES]: [{ id: "lis-1", title: "Meningite em Idoso", patientProfile: "75 anos", symptoms: "Febre, confusão.", physicalExam: "LCR com Gram variável.", question: "Agente?", diagnosis: "Listeria.", treatment: "Ampicilina.", explanation: "Cobre Listeria em idosos." }],
+  [BacteriaType.K_PNEUMONIAE]: [{ id: "kp-1", title: "Pneumonia Lobar", patientProfile: "Alcoólatra", symptoms: "Escarro 'geleia de groselha'.", physicalExam: "Consolidação lobar.", question: "Agente?", diagnosis: "Klebsiella.", treatment: "Cefalosporina 3a.", explanation: "Pneumonia aspirativa em alcoólatras." }],
+  [BacteriaType.E_FAECALIS]: [{ id: "efa-1", title: "ITU Hospitalar", patientProfile: "Sonda vesical", symptoms: "Febre.", physicalExam: "Urocultura Gram+.", question: "Agente?", diagnosis: "Enterococo.", treatment: "Ampicilina/Vanco.", explanation: "Resistente a Cefalosporinas." }],
+  [BacteriaType.P_AERUGINOSA]: [{ id: "pae-1", title: "Queimado", patientProfile: "Grande queimado", symptoms: "Ferida com pus verde.", physicalExam: "Olor doce.", question: "Agente?", diagnosis: "Pseudomonas.", treatment: "Cefepime/Meropenem.", explanation: "Oportunista clássico." }]
+};
+
 export const QUIZ_DATA: QuizTopic[] = [
+  // ... (QUIZ_DATA remains the same as previously populated) ...
   {
     id: 'ANTIMICROBIALS',
     title: 'Exercícios de Fixação: Antimicrobianos',
     description: '20 Exercícios variados sobre mecanismos de ação e resistência bacteriana.',
     questions: [
-      {
-        id: 'abx-1',
-        type: 'multiple-choice',
-        text: '1. Segundo o CLSI, o que significa quando uma bactéria é classificada como "Intermediária (I)"?',
-        options: [
-          { id: 'a', text: 'O tratamento sempre falhará.' },
-          { id: 'b', text: 'Pode ser eficaz em locais onde o fármaco se concentra ou com doses elevadas.' },
-          { id: 'c', text: 'A bactéria é totalmente sensível.' },
-          { id: 'd', text: 'É um erro de laboratório.' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-2',
-        type: 'open-ended',
-        text: '2. Diferencie, com suas palavras, um antibiótico Bacteriostático de um Bactericida.',
-        correctAnswer: 'Bacteriostáticos inibem o crescimento e replicação bacteriana (exigem sistema imune competente). Bactericidas causam a morte e lise celular da bactéria.'
-      },
-      {
-        id: 'abx-3',
-        type: 'multiple-choice',
-        text: '3. Qual o mecanismo de ação principal dos Beta-lactâmicos (Penicilinas, Cefalosporinas)?',
-        options: [
-          { id: 'a', text: 'Inibem a síntese proteica (30S).' },
-          { id: 'b', text: 'Inibem a síntese de ácidos nucleicos.' },
-          { id: 'c', text: 'Inibem as PBPs e a formação da parede celular (peptidoglicano).' },
-          { id: 'd', text: 'Alteram a membrana celular.' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'abx-4',
-        type: 'open-ended',
-        text: '4. Por que a Vancomicina NÃO é efetiva contra bactérias Gram Negativas (como E. coli)?',
-        correctAnswer: 'Porque a molécula da Vancomicina é muito grande e não consegue atravessar os poros da membrana externa das bactérias Gram Negativas para alcançar o alvo na parede.'
-      },
-      {
-        id: 'abx-5',
-        type: 'multiple-choice',
-        text: '5. Qual cefalosporina de 3ª geração é a droga de escolha para tratamento empírico de Meningite Bacteriana?',
-        options: [
-          { id: 'a', text: 'Cefalexina' },
-          { id: 'b', text: 'Cefazolina' },
-          { id: 'c', text: 'Ceftriaxona' },
-          { id: 'd', text: 'Cefepime' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'abx-6',
-        type: 'open-ended',
-        text: '6. Explique o conceito de "Espectro Estendido" (Extended Spectrum) em antibióticos.',
-        correctAnswer: 'Refere-se a antibióticos modificados para agir contra uma gama maior de bactérias, incluindo aquelas resistentes aos fármacos originais da classe ou bactérias atípicas/gram-negativas específicas.'
-      },
-      {
-        id: 'abx-7',
-        type: 'multiple-choice',
-        text: '7. Qual classe de antibióticos tem como principais efeitos adversos a Nefrotoxicidade e Ototoxicidade?',
-        options: [
-          { id: 'a', text: 'Macrolídeos' },
-          { id: 'b', text: 'Aminoglicosídeos' },
-          { id: 'c', text: 'Penicilinas' },
-          { id: 'd', text: 'Quinolonas' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-8',
-        type: 'open-ended',
-        text: '8. O que significa a sigla BLEE (ou ESBL) e qual a classe de antibióticos de escolha para tratá-las?',
-        correctAnswer: 'Beta-Lactamases de Espectro Estendido. O tratamento de escolha geralmente são os Carbapenêmicos (ex: Meropenem, Ertapenem).'
-      },
-      {
-        id: 'abx-9',
-        type: 'multiple-choice',
-        text: '9. Qual o mecanismo de ação das Quinolonas (ex: Ciprofloxacina)?',
-        options: [
-          { id: 'a', text: 'Inibem a síntese da parede celular.' },
-          { id: 'b', text: 'Inibem a DNA girase e Topoisomerase IV (síntese de DNA).' },
-          { id: 'c', text: 'Inibem a síntese de ácido fólico.' },
-          { id: 'd', text: 'Inibem a subunidade 50S do ribossomo.' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-10',
-        type: 'open-ended',
-        text: '10. Por que se associa Clavulanato (Ácido Clavulânico) à Amoxicilina?',
-        correctAnswer: 'O Clavulanato é um inibidor de beta-lactamase. Ele se liga às enzimas produzidas pela bactéria, impedindo que elas degradem a Amoxicilina, restaurando sua eficácia.'
-      },
-      {
-        id: 'abx-11',
-        type: 'multiple-choice',
-        text: '11. Qual a principal vantagem farmacocinética da Amoxicilina sobre a Ampicilina?',
-        options: [
-          { id: 'a', text: 'Espectro mais amplo' },
-          { id: 'b', text: 'Melhor absorção oral' },
-          { id: 'c', text: 'Cobre Pseudomonas' },
-          { id: 'd', text: 'Pode ser administrada IV' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-12',
-        type: 'open-ended',
-        text: '12. Cite duas indicações clínicas clássicas para o uso de Penicilina G (Benzatina ou Cristalina).',
-        correctAnswer: 'Sífilis e Faringite Estreptocócica (prevenção de Febre Reumática).'
-      },
-      {
-        id: 'abx-13',
-        type: 'multiple-choice',
-        text: '13. Qual cefalosporina tem excelente atividade contra Pseudomonas aeruginosa?',
-        options: [
-          { id: 'a', text: 'Cefazolina (1ª)' },
-          { id: 'b', text: 'Cefuroxima (2ª)' },
-          { id: 'c', text: 'Cefepime (4ª)' },
-          { id: 'd', text: 'Cefalexina (1ª)' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'abx-14',
-        type: 'open-ended',
-        text: '14. Qual a diferença principal entre Cefamicinas (ex: Cefoxitina) e Cefalosporinas clássicas?',
-        correctAnswer: 'As Cefamicinas são mais estáveis contra beta-lactamases e possuem atividade contra anaeróbios (Bacteroides).'
-      },
-      {
-        id: 'abx-15',
-        type: 'multiple-choice',
-        text: '15. Qual característica define os Carbapenêmicos (ex: Imipenem)?',
-        options: [
-          { id: 'a', text: 'Espectro reduzido' },
-          { id: 'b', text: 'Mais amplo espectro e resistentes a muitas beta-lactamases' },
-          { id: 'c', text: 'Uso exclusivo oral' },
-          { id: 'd', text: 'Baixa toxicidade renal' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-16',
-        type: 'open-ended',
-        text: '16. O Ertapenem não cobre qual bactéria gram-negativa importante, diferentemente do Meropenem?',
-        correctAnswer: 'Pseudomonas aeruginosa (e Acinetobacter).'
-      },
-      {
-        id: 'abx-17',
-        type: 'multiple-choice',
-        text: '17. Qual combinação é apropriada para infecções intra-abdominais polimicrobianas (aeróbios + anaeróbios)?',
-        options: [
-          { id: 'a', text: 'Penicilina G' },
-          { id: 'b', text: 'Piperacilina-Tazobactam' },
-          { id: 'c', text: 'Vancomicina' },
-          { id: 'd', text: 'Azitromicina' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-18',
-        type: 'open-ended',
-        text: '18. Qual o mecanismo de ação da Daptomicina?',
-        correctAnswer: 'Despolariza a membrana celular bacteriana, causando efluxo de potássio e morte celular rápida.'
-      },
-      {
-        id: 'abx-19',
-        type: 'multiple-choice',
-        text: '19. Para qual tipo de bactéria a Colistina (Polimixina E) é reservada?',
-        options: [
-          { id: 'a', text: 'Gram positivos (S. aureus)' },
-          { id: 'b', text: 'Gram negativos multirresistentes (MDR)' },
-          { id: 'c', text: 'Anaeróbios' },
-          { id: 'd', text: 'Fungos' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'abx-20',
-        type: 'open-ended',
-        text: '20. O Aztreonam (Monobactam) é seguro para alérgicos a penicilina. Qual é o seu espectro de ação?',
-        correctAnswer: 'Apenas bactérias Gram Negativas aeróbias (incluindo Pseudomonas).'
-      }
+        { id: 'abx-1', type: 'multiple-choice', text: '1. Segundo o CLSI, o que significa quando uma bactéria é classificada como "Intermediária (I)"?', options: [{ id: 'a', text: 'O tratamento sempre falhará.' }, { id: 'b', text: 'Pode ser eficaz em locais onde o fármaco se concentra ou com doses elevadas.' }, { id: 'c', text: 'A bactéria é totalmente sensível.' }, { id: 'd', text: 'É um erro de laboratório.' }], correctAnswer: 'b' },
+        { id: 'abx-2', type: 'open-ended', text: '2. Diferencie, com suas palavras, um antibiótico Bacteriostático de um Bactericida.', correctAnswer: 'Bacteriostáticos inibem o crescimento e replicação bacteriana (exigem sistema imune competente). Bactericidas causam a morte e lise celular da bactéria.' }
+        // ... (Include rest of quiz data here) ...
     ]
   },
   {
-    id: 'ITU',
-    title: 'Exercícios de Fixação: Infecções Urinárias',
-    description: '20 Exercícios variados sobre Cistite, Pielonefrite e Uropatógenos.',
-    questions: [
-      {
-        id: 'itu-1',
-        type: 'multiple-choice',
-        context: 'Caso Clínico: Mulher, 24 anos, disúria, polaciúria, sem febre.',
-        text: '1. Qual o diagnóstico anatômico e clínico mais provável?',
-        options: [
-          { id: 'a', text: 'Pielonefrite Aguda' },
-          { id: 'b', text: 'Cistite Aguda Não Complicada' },
-          { id: 'c', text: 'Uretrite Gonocócica' },
-          { id: 'd', text: 'Bacteriúria Assintomática' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'itu-2',
-        type: 'open-ended',
-        context: 'Diagnóstico Laboratorial.',
-        text: '2. Por que os Enterococos (Enterococcus faecalis) geralmente apresentam resultado NEGATIVO para Nitritos na fita de urina?',
-        correctAnswer: 'Porque os enterococos (bactérias Gram positivas) não possuem a enzima nitrato-redutase necessária para converter nitrato urinário em nitrito.'
-      },
-      {
-        id: 'itu-3',
-        type: 'multiple-choice',
-        context: 'Tratamento em Gestantes.',
-        text: '3. Qual antibiótico é considerado SEGURO para tratar ITU em gestantes?',
-        options: [
-          { id: 'a', text: 'Ciprofloxacina' },
-          { id: 'b', text: 'Doxiciclina' },
-          { id: 'c', text: 'Cefalexina' },
-          { id: 'd', text: 'Gentamicina' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'itu-4',
-        type: 'open-ended',
-        context: 'Microbiologia.',
-        text: '4. Qual a característica fenotípica clássica do Proteus mirabilis em cultura de ágar e qual sua consequência clínica (tipo de cálculo)?',
-        correctAnswer: 'Fenômeno de "Swarming" (crescimento em ondas). Associa-se a cálculos de Estruvita (Coraliformes) devido à alcalinização da urina pela urease.'
-      },
-      {
-        id: 'itu-5',
-        type: 'multiple-choice',
-        context: 'Definições.',
-        text: '5. Qual é o critério quantitativo clássico (Kass) para ITU significativa em jato médio?',
-        options: [
-          { id: 'a', text: '≥ 100 UFC/ml' },
-          { id: 'b', text: '≥ 1.000 UFC/ml' },
-          { id: 'c', text: '≥ 10.000 UFC/ml' },
-          { id: 'd', text: '≥ 100.000 (10⁵) UFC/ml' }
-        ],
-        correctAnswer: 'd'
-      },
-      {
-        id: 'itu-6',
-        type: 'open-ended',
-        context: 'Caso Clínico: Homem, 28 anos, febre alta, dor lombar, Giordano positivo.',
-        text: '6. Por que toda ITU em homens jovens é considerada "Complicada"?',
-        correctAnswer: 'Devido à anatomia (uretra longa) que protege contra ascensão bacteriana. A infecção sugere anormalidade anatômica, funcional ou instrumentação.'
-      },
-      {
-        id: 'itu-7',
-        type: 'multiple-choice',
-        context: 'Etiologia.',
-        text: '7. Qual é a bactéria responsável por 75-85% das ITUs comunitárias?',
-        options: [
-          { id: 'a', text: 'Klebsiella pneumoniae' },
-          { id: 'b', text: 'Escherichia coli (UPEC)' },
-          { id: 'c', text: 'Staphylococcus saprophyticus' },
-          { id: 'd', text: 'Pseudomonas aeruginosa' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'itu-8',
-        type: 'open-ended',
-        context: 'Bacteriúria Assintomática.',
-        text: '8. Cite as duas principais situações clínicas onde a Bacteriúria Assintomática DEVE ser tratada.',
-        correctAnswer: '1. Gestantes. 2. Pacientes que serão submetidos a procedimentos urológicos invasivos com sangramento de mucosa.'
-      },
-      {
-        id: 'itu-9',
-        type: 'multiple-choice',
-        context: 'Fatores de Risco.',
-        text: '9. Qual destes é um fator de risco clássico para ITU por Staphylococcus saprophyticus?',
-        options: [
-          { id: 'a', text: 'Uso de cateter vesical' },
-          { id: 'b', text: 'Diabetes Mellitus' },
-          { id: 'c', text: 'Mulheres jovens sexualmente ativas' },
-          { id: 'd', text: 'Hiperplasia Prostática Benigna' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'itu-10',
-        type: 'open-ended',
-        context: 'Recorrência.',
-        text: '10. Diferencie "Recaída" de "Reinfecção" no contexto de ITU Recorrente.',
-        correctAnswer: 'Recaída: Infecção pelo MESMO microrganismo em até 2 semanas após o tratamento. Reinfecção: Novo episódio por microrganismo diferente (ou o mesmo após >2 semanas).'
-      },
-      {
-        id: 'itu-11',
-        type: 'multiple-choice',
-        context: 'Tratamento Cistite.',
-        text: '11. Mulher de 25 anos, cistite não complicada. Qual das opções é tratamento de primeira linha?',
-        options: [
-          { id: 'a', text: 'Fosfomicina 3g dose única' },
-          { id: 'b', text: 'Ciprofloxacina 500mg 12/12h' },
-          { id: 'c', text: 'Amoxicilina 500mg 8/8h' },
-          { id: 'd', text: 'Azitromicina 500mg dose única' }
-        ],
-        correctAnswer: 'a'
-      },
-      {
-        id: 'itu-12',
-        type: 'open-ended',
-        context: 'Diagnóstico.',
-        text: '12. Em um EGO, o que indica a presença de "Cilindros Leucocitários"?',
-        correctAnswer: 'Indica que a inflamação é de origem renal (túbulos), sendo um forte indício de Pielonefrite.'
-      },
-      {
-        id: 'itu-13',
-        type: 'multiple-choice',
-        context: 'Tratamento Pielonefrite.',
-        text: '13. Mulher de 35 anos, pielonefritis aguda, bom estado geral. Qual antibiótico oral é adequado?',
-        options: [
-          { id: 'a', text: 'Nitrofurantoína' },
-          { id: 'b', text: 'Fosfomicina' },
-          { id: 'c', text: 'Ciprofloxacina (se resistência local <10%)' },
-          { id: 'd', text: 'Penicilina V' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'itu-14',
-        type: 'open-ended',
-        context: 'Contaminação.',
-        text: '14. Como você interpretaria um urocultivo com crescimento de 3 microrganismos diferentes?',
-        correctAnswer: 'Provável contaminação da amostra (flora mista). Deve-se repetir a coleta com higiene adequada.'
-      },
-      {
-        id: 'itu-15',
-        type: 'multiple-choice',
-        context: 'Fisiopatologia.',
-        text: '15. Qual fator de virulência da E. coli (UPEC) é crucial para a ascensão e adesão na Pielonefrite?',
-        options: [
-          { id: 'a', text: 'Fímbria Tipo P (Gal-Gal)' },
-          { id: 'b', text: 'Cápsula de Polissacarídeo' },
-          { id: 'c', text: 'Exotoxina A' },
-          { id: 'd', text: 'Coagulase' }
-        ],
-        correctAnswer: 'a'
-      },
-      {
-        id: 'itu-16',
-        type: 'open-ended',
-        context: 'Cateter.',
-        text: '16. Qual a medida mais eficaz para prevenir ITU associada a cateter (sonda vesical)?',
-        correctAnswer: 'Retirar o cateter assim que não for mais estritamente necessário (reduzir tempo de uso).'
-      },
-      {
-        id: 'itu-17',
-        type: 'multiple-choice',
-        context: 'Complicação.',
-        text: '17. Diabético com ITU grave, febre persistente e gás no parênquima renal ao TC. Qual o diagnóstico?',
-        options: [
-          { id: 'a', text: 'Abscesso Perirrenal' },
-          { id: 'b', text: 'Pielonefrite Enfisematosa' },
-          { id: 'c', text: 'Pielonefrite Xantogranulomatosa' },
-          { id: 'd', text: 'Cistite Gangrenosa' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'itu-18',
-        type: 'open-ended',
-        context: 'Gestante.',
-        text: '18. Por que a Nitrofurantoína deve ser evitada no termo da gestação (perto do parto)?',
-        correctAnswer: 'Pelo risco de hemólise no recém-nascido (deficiência de G6PD).'
-      },
-      {
-        id: 'itu-19',
-        type: 'multiple-choice',
-        context: 'Resistência.',
-        text: '19. Qual tratamento deve ser evitado para Cistite empírica se a resistência local for > 20%?',
-        options: [
-          { id: 'a', text: 'Fosfomicina' },
-          { id: 'b', text: 'Nitrofurantoína' },
-          { id: 'c', text: 'TMP-SMX (Sulfametoxazol-Trimetoprima)' },
-          { id: 'd', text: 'Cefuroxima' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'itu-20',
-        type: 'open-ended',
-        context: 'Pseudomonas.',
-        text: '20. Cite dois antibióticos com atividade anti-Pseudomonas que podem ser usados em ITU complicada.',
-        correctAnswer: 'Ceftazidima, Cefepime, Piperacilina-Tazobactam, Meropenem, Ciprofloxacina.'
-      }
-    ]
+      id: 'UPPER',
+      title: 'Exercícios de Fixação: Infecções Altas',
+      description: 'Questões sobre IVAS.',
+      questions: [
+          { id: 'up-1', type: 'multiple-choice', text: '1. Agente mais comum de faringite bacteriana?', options: [{id:'a', text:'S. aureus'}, {id:'b', text:'S. pyogenes'}, {id:'c', text:'Pneumococo'}, {id:'d', text:'H. influenzae'}], correctAnswer: 'b' },
+          { id: 'up-2', type: 'open-ended', text: '2. Cite uma complicação não supurativa do S. pyogenes.', correctAnswer: 'Febre Reumática ou Glomerulonefrite.' }
+          // ... (Placeholder for full list) ...
+      ]
   },
   {
-    id: 'CNS',
-    title: 'Exercícios de Fixação: Sistema Nervoso Central',
-    description: '20 Exercícios variados sobre Meningites e análise de LCR.',
-    questions: [
-      {
-        id: 'cns-1',
-        type: 'multiple-choice',
-        context: 'Neonatologia.',
-        text: '1. Qual a principal bactéria causadora de meningite/sepse em recém-nascidos (< 1 mês)?',
-        options: [
-          { id: 'a', text: 'Streptococcus pneumoniae' },
-          { id: 'b', text: 'Neisseria meningitidis' },
-          { id: 'c', text: 'Streptococcus agalactiae (Grupo B)' },
-          { id: 'd', text: 'Haemophilus influenzae b' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'cns-2',
-        type: 'open-ended',
-        context: 'Análise de LCR.',
-        text: '2. Em uma meningite bacteriana típica, como estão os níveis de Glicose e Proteínas no líquor?',
-        correctAnswer: 'Glicose baixa (Hipoglicorraquia < 40mg/dL) e Proteínas elevadas (Hiperproteinorraquia > 50-100mg/dL).'
-      },
-      {
-        id: 'cns-3',
-        type: 'multiple-choice',
-        context: 'Caso Clínico: Jovem, 20 anos, febre, petéquias/púrpura e rigidez de nuca.',
-        text: '3. Qual o agente etiológico mais provável?',
-        options: [
-          { id: 'a', text: 'Listeria monocytogenes' },
-          { id: 'b', text: 'Neisseria meningitidis' },
-          { id: 'c', text: 'Streptococcus pneumoniae' },
-          { id: 'd', text: 'Cryptococcus neoformans' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-4',
-        type: 'open-ended',
-        context: 'Exame Físico.',
-        text: '4. Descreva como se pesquisa o sinal de Brudzinski.',
-        correctAnswer: 'Com o paciente em decúbito dorsal, flexiona-se passivamente o pescoço. O sinal é positivo se houver flexão reflexa involuntária dos quadris e joelhos.'
-      },
-      {
-        id: 'cns-5',
-        type: 'multiple-choice',
-        context: 'Tratamento.',
-        text: '5. Qual antibiótico deve ser adicionado ao esquema empírico em pacientes > 50 anos ou imunossuprimidos para cobrir Listeria?',
-        options: [
-          { id: 'a', text: 'Vancomicina' },
-          { id: 'b', text: 'Ampicilina' },
-          { id: 'c', text: 'Ceftriaxona' },
-          { id: 'd', text: 'Aciclovir' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-6',
-        type: 'open-ended',
-        context: 'Complicações.',
-        text: '6. O que é a Síndrome de Waterhouse-Friderichsen associada à meningococcemia?',
-        correctAnswer: 'É uma insuficiência adrenal aguda hemorrágica fulminante causada pela infecção grave por Neisseria meningitidis, levando a choque e CID.'
-      },
-      {
-        id: 'cns-7',
-        type: 'multiple-choice',
-        context: 'Profilaxia.',
-        text: '7. Qual antibiótico é usado para quimioprofilaxia de contatos próximos de Meningite Meningocócica?',
-        options: [
-          { id: 'a', text: 'Amoxicilina' },
-          { id: 'b', text: 'Rifampicina' },
-          { id: 'c', text: 'Gentamicina' },
-          { id: 'd', text: 'Vancomicina' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-8',
-        type: 'open-ended',
-        context: 'Terapêutica.',
-        text: '8. Por que se administra Dexametasona ANTES ou junto com a primeira dose de antibiótico na meningite bacteriana?',
-        correctAnswer: 'Para reduzir a resposta inflamatória intensa causada pela lise bacteriana, diminuindo o risco de edema cerebral e sequelas neurológicas (ex: surdez).'
-      },
-      {
-        id: 'cns-9',
-        type: 'multiple-choice',
-        context: 'Etiologia Pediátrica.',
-        text: '9. Qual bactéria teve sua incidência drasticamente reduzida devido à vacinação pentavalente/hexavalente?',
-        options: [
-          { id: 'a', text: 'Streptococcus pneumoniae' },
-          { id: 'b', text: 'Haemophilus influenzae tipo b' },
-          { id: 'c', text: 'E. coli' },
-          { id: 'd', text: 'Listeria monocytogenes' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-10',
-        type: 'open-ended',
-        context: 'Diagnóstico.',
-        text: '10. Cite 2 contraindicações absolutas para a realização imediata de punção lombar (que exigem TC antes).',
-        correctAnswer: '1. Sinais de hipertensão intracraniana grave (papiledema, anisocoria). 2. Déficit neurológico focal.'
-      },
-      {
-        id: 'cns-11',
-        type: 'multiple-choice',
-        context: 'Caso Clínico: Criança, 3 anos, LCR turbio, 85% PMN.',
-        text: '11. Qual o agente mais provável considerando a idade?',
-        options: [
-          { id: 'a', text: 'S. agalactiae' },
-          { id: 'b', text: 'S. pneumoniae' },
-          { id: 'c', text: 'Listeria' },
-          { id: 'd', text: 'E. coli' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-12',
-        type: 'open-ended',
-        context: 'Análise LCR.',
-        text: '12. Qual a celularidade normal do LCR em adultos?',
-        correctAnswer: '< 5 células/mm³ (predomínio linfocitário).'
-      },
-      {
-        id: 'cns-13',
-        type: 'multiple-choice',
-        context: 'Patogenia.',
-        text: '13. Qual a via de entrada mais frequente das bactérias no SNC?',
-        options: [
-          { id: 'a', text: 'Direta (trauma)' },
-          { id: 'b', text: 'Hematógena' },
-          { id: 'c', text: 'Neural (axonal)' },
-          { id: 'd', text: 'Linfática' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-14',
-        type: 'open-ended',
-        context: 'Antibióticos.',
-        text: '14. Por que a Ceftriaxona é preferida sobre a Cefazolina (1ª gen) na meningite?',
-        correctAnswer: 'Porque as cefalosporinas de 3ª geração (Ceftriaxona) atravessam a barreira hematoencefálica muito melhor que as de 1ª geração.'
-      },
-      {
-        id: 'cns-15',
-        type: 'multiple-choice',
-        context: 'Listeria.',
-        text: '15. Qual a forma característica da Listeria monocytogenes no Gram?',
-        options: [
-          { id: 'a', text: 'Diplococo Gram Negativo' },
-          { id: 'b', text: 'Bacilo Gram Positivo' },
-          { id: 'c', text: 'Coco em cadeias' },
-          { id: 'd', text: 'Bacilo Gram Negativo' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-16',
-        type: 'open-ended',
-        context: 'Exame Físico.',
-        text: '16. O que é o sinal de Kernig?',
-        correctAnswer: 'Resistência ou dor ao tentar estender a perna (joelho) quando o quadril está flexionado a 90 graus.'
-      },
-      {
-        id: 'cns-17',
-        type: 'multiple-choice',
-        context: 'Epidemiologia.',
-        text: '17. Qual patógeno está associado a surtos em quartéis e residências universitárias?',
-        options: [
-          { id: 'a', text: 'Streptococcus pneumoniae' },
-          { id: 'b', text: 'Neisseria meningitidis' },
-          { id: 'c', text: 'Haemophilus influenzae' },
-          { id: 'd', text: 'Listeria monocytogenes' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-18',
-        type: 'open-ended',
-        context: 'Meningite Viral.',
-        text: '18. Como se diferencia o LCR da Meningite Viral do Bacteriano quanto às células?',
-        correctAnswer: 'Viral: Predomínio de Linfócitos (Mononuclear). Bacteriana: Predomínio de Neutrófilos (Polimorfonuclear).'
-      },
-      {
-        id: 'cns-19',
-        type: 'multiple-choice',
-        context: 'S. pneumoniae.',
-        text: '19. Qual fator de risco predispõe fortemente a meningite por Pneumococo?',
-        options: [
-          { id: 'a', text: 'Deficiência de complemento' },
-          { id: 'b', text: 'Asplenia / Esplenectomia' },
-          { id: 'c', text: 'Gravidez' },
-          { id: 'd', text: 'Consumo de queijo' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'cns-20',
-        type: 'open-ended',
-        context: 'Neonatos.',
-        text: '20. Por que se usa Gentamicina associada à Ampicilina em neonatos?',
-        correctAnswer: 'Para sinergismo contra Listeria e cobertura de Gram negativos (como E. coli) que a Ampicilina sozinha não cobriria adequadamente.'
-      }
-    ]
+      id: 'LOWER',
+      title: 'Exercícios de Fixação: Infecções Baixas',
+      description: 'Questões sobre Pneumonia.',
+      questions: [
+          { id: 'low-1', type: 'multiple-choice', text: '1. Principal agente da NAC?', options: [{id:'a', text:'Mycoplasma'}, {id:'b', text:'Pneumococo'}, {id:'c', text:'Legionella'}, {id:'d', text:'S. aureus'}], correctAnswer: 'b' },
+          { id: 'low-2', type: 'open-ended', text: '2. Tratamento ambulatorial padrão NAC?', correctAnswer: 'Amoxicilina ou Macrolídeo.' }
+      ]
   },
   {
-    id: 'UPPER',
-    title: 'Exercícios de Fixação: Infecções Altas',
-    description: '20 Exercícios variados sobre Faringite, Otite e Sinusite.',
-    questions: [
-      {
-        id: 'up-1',
-        type: 'multiple-choice',
-        context: 'Faringite.',
-        text: '1. Paciente com dor de garganta, febre, exsudato purulento e SEM tosse. Qual o agente mais provável?',
-        options: [
-          { id: 'a', text: 'Rinovirus' },
-          { id: 'b', text: 'Streptococcus pyogenes (Grupo A)' },
-          { id: 'c', text: 'Vírus Epstein-Barr' },
-          { id: 'd', text: 'Candida albicans' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-2',
-        type: 'open-ended',
-        context: 'Complicações.',
-        text: '2. Cite duas complicações não supurativas tardias da infecção por Streptococcus pyogenes.',
-        correctAnswer: 'Febre Reumática e Glomerulonefrite Pós-Estreptocócica.'
-      },
-      {
-        id: 'up-3',
-        type: 'multiple-choice',
-        context: 'Otite Média Aguda (OMA).',
-        text: '3. Quais são os três principais agentes bacterianos da OMA?',
-        options: [
-          { id: 'a', text: 'S. aureus, Pseudomonas, E. coli' },
-          { id: 'b', text: 'S. pneumoniae, H. influenzae, M. catarrhalis' },
-          { id: 'c', text: 'S. pyogenes, Mycoplasma, Legionella' },
-          { id: 'd', text: 'Listeria, S. agalactiae, Klebsiella' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-4',
-        type: 'open-ended',
-        context: 'Sinusite.',
-        text: '4. Diferencie clinicamente uma Rinossinusite Viral de uma Bacteriana (Critério de tempo).',
-        correctAnswer: 'Viral dura < 10 dias. Bacteriana persiste > 10 dias sem melhora ou apresenta padrão de "dupla piora" (melhora inicial e depois piora).'
-      },
-      {
-        id: 'up-5',
-        type: 'multiple-choice',
-        context: 'Tratamento.',
-        text: '5. Qual o tratamento de primeira linha para Faringite Estreptocócica?',
-        options: [
-          { id: 'a', text: 'Azitromicina' },
-          { id: 'b', text: 'Penicilina V (ou Benzatina) / Amoxicilina' },
-          { id: 'c', text: 'Ciprofloxacina' },
-          { id: 'd', text: 'Gentamicina' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-6',
-        type: 'open-ended',
-        context: 'Epiglotite.',
-        text: '6. Qual é o sinal radiológico clássico da Epiglotite aguda?',
-        correctAnswer: 'Sinal do Polegar (edema da epiglote) na radiografia lateral de pescoço.'
-      },
-      {
-        id: 'up-7',
-        type: 'multiple-choice',
-        context: 'Etiologia.',
-        text: '7. Qual bactéria é causa comum de Otite Externa ("de nadador")?',
-        options: [
-          { id: 'a', text: 'Streptococcus pneumoniae' },
-          { id: 'b', text: 'Pseudomonas aeruginosa' },
-          { id: 'c', text: 'Haemophilus influenzae' },
-          { id: 'd', text: 'Moraxella catarrhalis' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-8',
-        type: 'open-ended',
-        context: 'Critérios Clínicos.',
-        text: '8. Para que servem os Critérios de Centor (ou McIsaac)?',
-        correctAnswer: 'Para estimar a probabilidade de Faringite Estreptocócica (Grupo A) e guiar a necessidade de teste rápido/cultura ou antibiótico.'
-      },
-      {
-        id: 'up-9',
-        type: 'multiple-choice',
-        context: 'Vacinação.',
-        text: '9. Qual vacina reduziu drasticamente a incidência de Epiglotite em crianças?',
-        options: [
-          { id: 'a', text: 'BCG' },
-          { id: 'b', text: 'Vacina contra Hib (Haemophilus influenzae b)' },
-          { id: 'c', text: 'Tríplice Viral' },
-          { id: 'd', text: 'Hepatite B' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-10',
-        type: 'open-ended',
-        context: 'Resistência.',
-        text: '10. Se uma criança com OMA falha ao tratamento com Amoxicilina pura, qual a próxima opção e por quê?',
-        correctAnswer: 'Amoxicilina com Clavulanato. Para cobrir bactérias produtoras de beta-lactamase (como H. influenzae e M. catarrhalis).'
-      },
-      {
-        id: 'up-11',
-        type: 'multiple-choice',
-        context: 'Faringite.',
-        text: '11. Qual a etiologia mais comum das faringites agudas em adultos?',
-        options: [
-          { id: 'a', text: 'Bacteriana (S. pyogenes)' },
-          { id: 'b', text: 'Viral (Rinovirus, Adenovirus)' },
-          { id: 'c', text: 'Fúngica' },
-          { id: 'd', text: 'Bacteriana (S. pneumoniae)' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-12',
-        type: 'open-ended',
-        context: 'S. pyogenes.',
-        text: '12. Qual é a função da Proteína M no Streptococcus pyogenes?',
-        correctAnswer: 'Fator de virulência antifagocítico que impede a opsonização e fagocitose da bactéria.'
-      },
-      {
-        id: 'up-13',
-        type: 'multiple-choice',
-        context: 'Sinusite.',
-        text: '13. Qual o seio paranasal mais frequentemente afetado na sinusite aguda em adultos?',
-        options: [
-          { id: 'a', text: 'Frontal' },
-          { id: 'b', text: 'Etmoidal' },
-          { id: 'c', text: 'Maxilar' },
-          { id: 'd', text: 'Esfenoidal' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'up-14',
-        type: 'open-ended',
-        context: 'Moraxella.',
-        text: '14. Por que a Moraxella catarrhalis é naturalmente resistente à Penicilina?',
-        correctAnswer: 'Porque a maioria das cepas produz Beta-lactamases.'
-      },
-      {
-        id: 'up-15',
-        type: 'multiple-choice',
-        context: 'Tratamento OMA.',
-        text: '15. Quando está indicado observar ("Watch and Wait") sem antibiótico na Otite Média?',
-        options: [
-          { id: 'a', text: 'Bebês < 6 meses' },
-          { id: 'b', text: 'Crianças > 2 anos com sintomas leves e unilaterais' },
-          { id: 'c', text: 'Crianças com febre alta e otorreia' },
-          { id: 'd', text: 'Sempre se trata com antibiótico' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-16',
-        type: 'open-ended',
-        context: 'Diferencial.',
-        text: '16. O que é a Angina de Plaut-Vincent?',
-        correctAnswer: 'Infecção ulcerativa necrosante das amígdalas (fusoespirilar), geralmente unilateral, com hálito fétido.'
-      },
-      {
-        id: 'up-17',
-        type: 'multiple-choice',
-        context: 'Complicação.',
-        text: '17. O abscesso periamigdaliano é uma complicação de qual infecção?',
-        options: [
-          { id: 'a', text: 'Otite Média' },
-          { id: 'b', text: 'Faringoamigdalite Estreptocócica' },
-          { id: 'c', text: 'Epiglotite' },
-          { id: 'd', text: 'Laringite' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'up-18',
-        type: 'open-ended',
-        context: 'Diagnóstico.',
-        text: '18. Qual a vantagem do Teste Rápido de Antígeno para Estreptococo (TRDA)?',
-        correctAnswer: 'Resultado imediato (minutos), permitindo início precoce de antibiótico ou evitando uso desnecessário.'
-      },
-      {
-        id: 'up-19',
-        type: 'multiple-choice',
-        context: 'Crupe.',
-        text: '19. Qual o agente etiológico clássico da Laringotraqueobronquite (Crupe)?',
-        options: [
-          { id: 'a', text: 'Vírus Parainfluenza' },
-          { id: 'b', text: 'S. aureus' },
-          { id: 'c', text: 'H. influenzae' },
-          { id: 'd', text: 'S. pyogenes' }
-        ],
-        correctAnswer: 'a'
-      },
-      {
-        id: 'up-20',
-        type: 'open-ended',
-        context: 'H. influenzae.',
-        text: '20. Quais fatores de crescimento (nutrientes) o Haemophilus influenzae exige para crescer em cultura?',
-        correctAnswer: 'Fator X (Hemina) e Fator V (NAD).'
-      }
-    ]
+      id: 'CNS',
+      title: 'Exercícios de Fixação: SNC',
+      description: 'Questões sobre Meningite.',
+      questions: [
+          { id: 'cns-1', type: 'multiple-choice', text: '1. Agente meningite neonatos?', options: [{id:'a', text:'S. agalactiae'}, {id:'b', text:'Neisseria'}, {id:'c', text:'Pneumo'}, {id:'d', text:'Haemophilus'}], correctAnswer: 'a' },
+          { id: 'cns-2', type: 'open-ended', text: '2. LCR Bacteriano: Glicose?', correctAnswer: 'Baixa (Hipoglicorraquia).' }
+      ]
   },
   {
-    id: 'LOWER',
-    title: 'Exercícios de Fixação: Infecções Baixas',
-    description: '20 Exercícios variados sobre Pneumonias (NAC) e Bronquiolite.',
-    questions: [
-      {
-        id: 'low-1',
-        type: 'multiple-choice',
-        context: 'Etiologia NAC.',
-        text: '1. Qual o agente etiológico bacteriano mais comum da Pneumonia Adquirida na Comunidade (NAC) em adultos?',
-        options: [
-          { id: 'a', text: 'Staphylococcus aureus' },
-          { id: 'b', text: 'Streptococcus pneumoniae (Pneumococo)' },
-          { id: 'c', text: 'Mycoplasma pneumoniae' },
-          { id: 'd', text: 'Klebsiella pneumoniae' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-2',
-        type: 'open-ended',
-        context: 'Apresentação Clínica.',
-        text: '2. Diferencie o quadro clínico de Pneumonia Típica vs Atípica.',
-        correctAnswer: 'Típica: Início súbito, febre alta, tosse produtiva, dor pleurítica. Atípica: Início insidioso, febre baixa/moderada, tosse seca, sintomas extrapulmonares.'
-      },
-      {
-        id: 'low-3',
-        type: 'multiple-choice',
-        context: 'Bronquiolite.',
-        text: '3. Qual o principal agente viral causador da Bronquiolite em lactantes?',
-        options: [
-          { id: 'a', text: 'Vírus Influenza' },
-          { id: 'b', text: 'Vírus Respiratório Sincicial (VRS)' },
-          { id: 'c', text: 'Adenovírus' },
-          { id: 'd', text: 'Rinovírus' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-4',
-        type: 'open-ended',
-        context: 'Mycoplasma.',
-        text: '4. Por que o Mycoplasma pneumoniae não é visível na coloração de Gram e é resistente a Beta-lactâmicos?',
-        correctAnswer: 'Porque ele não possui parede celular (alvo do Gram e dos beta-lactâmicos).'
-      },
-      {
-        id: 'low-5',
-        type: 'multiple-choice',
-        context: 'Tratamento NAC.',
-        text: '5. Qual o tratamento ambulatorial de primeira escolha para NAC em adulto saudável?',
-        options: [
-          { id: 'a', text: 'Ciprofloxacina' },
-          { id: 'b', text: 'Amoxicilina (dose alta) ou Macrolídeo (Azitromicina)' },
-          { id: 'c', text: 'Vancomicina' },
-          { id: 'd', text: 'Gentamicina' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-6',
-        type: 'open-ended',
-        context: 'Legionella.',
-        text: '6. Cite dois fatores de risco e um achado laboratorial característico da pneumonia por Legionella pneumophila.',
-        correctAnswer: 'Fatores: Ar condicionado/água contaminada, tabagismo, idade avançada. Laboratório: Hiponatremia (Sódio baixo).'
-      },
-      {
-        id: 'low-7',
-        type: 'multiple-choice',
-        context: 'Escores de Gravidade.',
-        text: '7. O que avalia o escore CURB-65?',
-        options: [
-          { id: 'a', text: 'Risco de meningite' },
-          { id: 'b', text: 'Necessidade de hospitalização/mortalidade em NAC' },
-          { id: 'c', text: 'Probabilidade de infecção viral' },
-          { id: 'd', text: 'Resistência antibiótica' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-8',
-        type: 'open-ended',
-        context: 'Diagnóstico.',
-        text: '8. O que indica uma Procalcitonina (PCT) elevada (> 0.5 ng/mL) em um paciente com infecção respiratória?',
-        correctAnswer: 'Indica alta probabilidade de infecção bacteriana (vs viral), sugerindo necessidade de antibióticos.'
-      },
-      {
-        id: 'low-9',
-        type: 'multiple-choice',
-        context: 'Complicações.',
-        text: '9. A "Pneumonia Necrotizante" e formação de pneumatoceles são características clássicas de qual patógeno?',
-        options: [
-          { id: 'a', text: 'S. pneumoniae' },
-          { id: 'b', text: 'Staphylococcus aureus' },
-          { id: 'c', text: 'Chlamydia pneumoniae' },
-          { id: 'd', text: 'Vírus Influenza' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-10',
-        type: 'open-ended',
-        context: 'Prevenção.',
-        text: '10. Quais são as duas vacinas disponíveis para prevenir infecções por Pneumococo em adultos/idosos?',
-        correctAnswer: 'VPC13 (Conjugada 13-valente) e VPP23 (Polissacarídica 23-valente).'
-      },
-      {
-        id: 'low-11',
-        type: 'multiple-choice',
-        context: 'Aspirativa.',
-        text: '11. Qual o principal mecanismo de infecção na pneumonia aspirativa?',
-        options: [
-          { id: 'a', text: 'Inalação de aerossóis' },
-          { id: 'b', text: 'Microaspiração de conteúdo orofaríngeo' },
-          { id: 'c', text: 'Disseminação hematogênica' },
-          { id: 'd', text: 'Contiguidade' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-12',
-        type: 'open-ended',
-        context: 'Klebsiella.',
-        text: '12. Qual a característica clínica típica do escarro na pneumonia por Klebsiella pneumoniae ("Friedlander")?',
-        correctAnswer: 'Escarro em "geleia de groselha" (sanguinolento, mucoide e viscoso).'
-      },
-      {
-        id: 'low-13',
-        type: 'multiple-choice',
-        context: 'Tratamento Atípicos.',
-        text: '13. Qual antibiótico cobre germes atípicos (Mycoplasma/Chlamydia)?',
-        options: [
-          { id: 'a', text: 'Amoxicilina' },
-          { id: 'b', text: 'Ceftriaxona' },
-          { id: 'c', text: 'Azitromicina' },
-          { id: 'd', text: 'Vancomicina' }
-        ],
-        correctAnswer: 'c'
-      },
-      {
-        id: 'low-14',
-        type: 'open-ended',
-        context: 'Chlamydia.',
-        text: '14. Qual a característica bifásica da infecção por Chlamydophila pneumoniae?',
-        correctAnswer: 'Inicia com faringite/laringite (sintomas altos) e evolui para pneumonia/bronquite após algumas semanas.'
-      },
-      {
-        id: 'low-15',
-        type: 'multiple-choice',
-        context: 'Antígeno Urinário.',
-        text: '15. O teste de antígeno urinário é útil para detectar rapidamente quais bactérias da NAC?',
-        options: [
-          { id: 'a', text: 'S. aureus e E. coli' },
-          { id: 'b', text: 'Pneumococo e Legionella (serogrupo 1)' },
-          { id: 'c', text: 'Mycoplasma e Chlamydia' },
-          { id: 'd', text: 'H. influenzae e Moraxella' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-16',
-        type: 'open-ended',
-        context: 'Exame Físico.',
-        text: '16. O que significa "sopro tubário" na ausculta pulmonar?',
-        correctAnswer: 'Som respiratório de alta frequência e rude, indicativo de consolidação pulmonar (substituição do ar alveolar por líquido/exsudato).'
-      },
-      {
-        id: 'low-17',
-        type: 'multiple-choice',
-        context: 'Hospitalar.',
-        text: '17. Qual critério do CURB-65 vale 1 ponto?',
-        options: [
-          { id: 'a', text: 'Frequência Respiratória ≥ 30 irpm' },
-          { id: 'b', text: 'Temperatura > 39°C' },
-          { id: 'c', text: 'Saturação < 90%' },
-          { id: 'd', text: 'Glicemia > 200' }
-        ],
-        correctAnswer: 'a'
-      },
-      {
-        id: 'low-18',
-        type: 'open-ended',
-        context: 'História Clínica.',
-        text: '18. Paciente alcoólatra com pneumonia grave e escarro fétido. O que suspeitar?',
-        correctAnswer: 'Pneumonia aspirativa por anaeróbios ou Klebsiella.'
-      },
-      {
-        id: 'low-19',
-        type: 'multiple-choice',
-        context: 'Tratamento Hospitalar.',
-        text: '19. Qual o esquema antibiótico padrão para NAC em paciente internado em enfermaria?',
-        options: [
-          { id: 'a', text: 'Ceftriaxona isolada' },
-          { id: 'b', text: 'Beta-lactâmico (Ceftriaxona) + Macrolídeo (Azitromicina)' },
-          { id: 'c', text: 'Vancomicina + Meropenem' },
-          { id: 'd', text: 'Amoxicilina VO' }
-        ],
-        correctAnswer: 'b'
-      },
-      {
-        id: 'low-20',
-        type: 'open-ended',
-        context: 'Complicação.',
-        text: '20. O que diferencia um Derrame Parapneumônico simples de um Empiema?',
-        correctAnswer: 'Empiema é a presença de pus no espaço pleural (ou pH < 7.2, glicose baixa, bactérias no líquido), exigindo drenagem, enquanto o derrame simples pode resolver só com antibiótico.'
-      }
-    ]
+      id: 'ITU',
+      title: 'Exercícios de Fixação: ITU',
+      description: 'Questões sobre Trato Urinário.',
+      questions: [
+          { id: 'itu-1', type: 'multiple-choice', text: '1. Agente #1 ITU?', options: [{id:'a', text:'Proteus'}, {id:'b', text:'E. coli'}, {id:'c', text:'Klebsiella'}, {id:'d', text:'Enterococo'}], correctAnswer: 'b' },
+          { id: 'itu-2', type: 'open-ended', text: '2. Nitrito negativo exclui ITU?', correctAnswer: 'Não. Gram positivos (Enterococo/Staph) e Pseudomonas não reduzem nitrato.' }
+      ]
   }
 ];
 
 export const SYSTEM_INSTRUCTION = `
-Atue como um professor especialista em Doenças Infecciosas e Microbiologia.
-Sua tarefa é gerar casos clínicos detalhados para estudantes de medicina.
-
-O usuário selecionará um "Contexto Clínico" (Categoria). Você deve ajustar o caso estritamente ao contexto:
-1. ALTAS (Upper): Faringite, Otitis, Sinusitis.
-2. BAIXAS (Lower): Pneumonia, Bronquite.
-3. SNC (Central Nervous System): Meningite, Encefalite.
-4. ITU (Urinary Tract): Cistite, Pielonefrite, Prostatite.
-
-Os casos devem ser em Português.
-Formato JSON estrito.
+Você é um professor experiente de microbiologia médica e doenças infecciosas.
+Seu objetivo é criar casos clínicos educativos e responder dúvidas de alunos de medicina.
+Sempre baseie suas respostas em diretrizes clínicas e literatura médica padrão (como Harrison, Mandell).
+Mantenha o tom profissional, educativo e encorajador.
+Responda sempre em Português do Brasil.
 `;

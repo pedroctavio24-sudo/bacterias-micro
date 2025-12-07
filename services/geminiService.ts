@@ -10,7 +10,7 @@ const ai = new GoogleGenAI({ apiKey });
 export const generateClinicalCases = async (
   bacteria: BacteriaType,
   category: ClinicalCategory,
-  count: number = 5
+  count: number = 3
 ): Promise<ClinicalCase[]> => {
   if (!apiKey) {
     console.error("API Key is missing provided");
@@ -57,8 +57,9 @@ export const generateClinicalCases = async (
   `;
 
   try {
+    // Using gemini-2.5-flash-lite for fast response generation
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: 'gemini-2.5-flash-lite',
       contents: prompt,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
@@ -97,7 +98,8 @@ export const generateClinicalCases = async (
 
 export const askBacteriaBot = async (
   bacteria: BacteriaType,
-  question: string
+  question: string,
+  useThinking: boolean = false
 ): Promise<string> => {
   if (!apiKey) return "Erro: Chave API não configurada.";
 
@@ -127,9 +129,18 @@ export const askBacteriaBot = async (
   `;
 
   try {
+    // Use gemini-3-pro-preview with thinking budget if useThinking is true (Complex/Reasoning mode)
+    // Use gemini-2.5-flash-lite if useThinking is false (Fast mode)
+    const model = useThinking ? 'gemini-3-pro-preview' : 'gemini-2.5-flash-lite';
+    
+    const config = useThinking ? {
+      thinkingConfig: { thinkingBudget: 32768 }
+    } : undefined;
+
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: model,
       contents: prompt,
+      config: config
     });
     return response.text || "Sem resposta.";
   } catch (error) {

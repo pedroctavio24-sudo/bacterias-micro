@@ -32,7 +32,7 @@ export type ClinicalCategory = 'UPPER' | 'LOWER' | 'CNS' | 'ITU';
 
 export type QuizCategory = ClinicalCategory | 'ANTIMICROBIALS';
 
-export type ViewMode = 'THEORY' | 'AI_GENERATOR' | 'QUIZ';
+export type ViewMode = 'THEORY' | 'CASE_LIBRARY' | 'QUIZ' | 'AI_GENERATOR' | 'AI_TUTOR';
 
 export interface ClinicalCase {
   id: string;
@@ -48,15 +48,20 @@ export interface ClinicalCase {
 
 export interface BacteriaInfo {
   name: BacteriaType;
-  morphology: string;           // Morfología / Características
-  type: string;                 // Estricto u Oportunista
-  epidemiology: string;         // Dónde se adquieren / Poblaciones afectadas
-  virulenceFactors: string;     // Factores de virulencia principales
-  clinicalManifestations: string; // Manifestaciones clínicas
-  complications: string;        // Complicaciones
-  classification?: string;      // Supurativo / No supurativo
-  diagnosis?: string;           // Diagnóstico (Specific for Lower/CNS)
-  treatment: string;            // Tratamiento antibiótico recomendado
+  morphology: string;           
+  type: string;                 
+  epidemiology: string;         
+  virulenceFactors: string;     
+  clinicalManifestations: string; 
+  complications: string;        
+  classification?: string;      
+  diagnosis?: string;           
+  treatment: string;            
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
 }
 
 export type QuestionType = 'multiple-choice' | 'open-ended';
