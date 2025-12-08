@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
       plugins: [react()],
       define: {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-      AIzaSyASIzw3t8DVahkqBK5KVdG32wM0hjIpZN8
+      
       },
       resolve: {
         alias: {
